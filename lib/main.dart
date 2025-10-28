@@ -18,13 +18,13 @@ class MyApp extends StatelessWidget {
 
   Widget build(BuildContext context) { 
 
-    return MaterialApp( 
+    return MaterialApp(
 
-      title: 'Fun Signup App', 
+      title: 'Fun Signup App',
 
-      theme: ThemeData(primarySwatch: Colors.purple), 
+      theme: ThemeData(primarySwatch: Colors.purple),
 
-      home: const SignupPage(), 
+      home: const SignupPage(),
 
     ); 
 
@@ -40,7 +40,7 @@ class SignupPage extends StatefulWidget {
 
  
 
-  @override 
+  @override
 
   State<SignupPage> createState() => _SignupPageState(); 
 
@@ -58,216 +58,253 @@ class _SignupPageState extends State<SignupPage> {
 
   final TextEditingController _passwordController = TextEditingController(); 
 
+  final TextEditingController _confirmPasswordController = TextEditingController(); 
+
  
 
-  @override 
+  @override
 
   Widget build(BuildContext context) { 
 
-    return Scaffold( 
+    return Scaffold(
 
-      appBar: AppBar( 
+      appBar: AppBar(
 
-        title: const Text('Join Us Today for the Cash Money!'), 
+        title: const Text('Join Us Today for the Cash Money!'),
 
-        backgroundColor: Colors.purple, 
+        backgroundColor: Colors.purple,
 
-      ), 
+      ),
 
-      body: Padding( 
+      body: Padding(
 
-        padding: const EdgeInsets.all(16.0), 
+        padding: const EdgeInsets.all(16.0),
 
-        child: Form( 
+        child: Form(
 
-          key: _formKey, 
+          key: _formKey,
 
-          child: Column( 
+          child: Column(
 
-            children: [ 
+            children: [
 
-              // Welcome Message 
+              // Welcome Message
 
-              const Text( 
+              const Text(
 
-                'Create Your Account', 
+                'Create Your Account',
 
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold), 
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
 
-              ), 
+              ),
 
-              const SizedBox(height: 20), 
-
- 
-
-              // Name Field 
-
-              TextFormField( 
-
-                controller: _nameController, 
-
-                decoration: const InputDecoration( 
-
-                  labelText: 'Full Name', 
-
-                  prefixIcon: Icon(Icons.person), 
-
-                  border: OutlineInputBorder(), 
-
-                ), 
-
-                validator: (value) { 
-
-                  if (value == null || value.isEmpty) { 
-
-                    return 'Please enter your name'; 
-
-                  } 
-
-                  return null; 
-
-                }, 
-
-              ), 
-
-              const SizedBox(height: 16), 
+              const SizedBox(height: 20),
 
  
 
-              // Email Field 
+              // Name Field
 
-              TextFormField( 
+              TextFormField(
 
-                controller: _emailController, 
+                controller: _nameController,
 
-                decoration: const InputDecoration( 
+                decoration: const InputDecoration(
 
-                  labelText: 'Email Address', 
+                  labelText: 'Full Name',
 
-                  prefixIcon: Icon(Icons.email), 
+                  prefixIcon: Icon(Icons.person),
 
-                  border: OutlineInputBorder(), 
+                  border: OutlineInputBorder(),
 
-                ), 
+                ),
 
-                validator: (value) { 
+                validator: (value) {
 
-                  if (value == null || value.isEmpty) { 
+                  if (value == null || value.isEmpty) {
 
-                    return 'Please enter your email'; 
+                    return 'Please enter your name';
+                  }
 
-                  } 
+                  return null;
+                },
 
-                  if (!value.contains('@')) { 
+              ),
 
-                    return 'Please enter a valid email'; 
-
-                  } 
-
-                  return null; 
-
-                }, 
-
-              ), 
-
-              const SizedBox(height: 16), 
+              const SizedBox(height: 16),
 
  
 
-              // Password Field 
+              // Email Field
 
-              TextFormField( 
+              TextFormField(
 
-                controller: _passwordController, 
+                controller: _emailController,
 
-                obscureText: true, 
+                decoration: const InputDecoration(
 
-                decoration: const InputDecoration( 
+                  labelText: 'Email Address',
 
-                  labelText: 'Password', 
+                  prefixIcon: Icon(Icons.email),
 
-                  prefixIcon: Icon(Icons.lock), 
+                  border: OutlineInputBorder(),
 
-                  border: OutlineInputBorder(), 
+                ),
 
-                ), 
+                validator: (value) {
 
-                validator: (value) { 
+                  if (value == null || value.isEmpty) {
 
-                  if (value == null || value.isEmpty) { 
+                    return 'Please enter your email';
+                  }
 
-                    return 'Please enter a password'; 
+                  if (!value.contains('@')) {
 
-                  } 
+                    return 'Please enter a valid email';
+                  }
 
-                  if (value.length < 6) { 
+                  return null;
+                },
 
-                    return 'Password must be at least 6 characters'; 
+              ),
 
-                  } 
-
-                  return null; 
-
-                }, 
-
-              ), 
-
-              const SizedBox(height: 24), 
+              const SizedBox(height: 16),
 
  
 
-              // Sign Up Button 
+              // Password Field
 
-              ElevatedButton( 
+              TextFormField(
 
-                onPressed: () { 
+                controller: _passwordController,
 
-                  if (_formKey.currentState!.validate()) { 
+                obscureText: true,
 
-                    ScaffoldMessenger.of(context).showSnackBar( 
+                decoration: const InputDecoration(
 
-                      const SnackBar( 
+                  labelText: 'Password',
 
-                        content: Text('Welcome! Account created successfully.'), 
+                  prefixIcon: Icon(Icons.lock),
 
-                        backgroundColor: Colors.green, 
+                  border: OutlineInputBorder(),
 
-                      ), 
+                ),
 
-                    ); 
+                validator: (value) {
 
-                  } 
+                  if (value == null || value.isEmpty) {
 
-                }, 
+                    return 'Please enter a password';
+                  }
 
-                style: ElevatedButton.styleFrom( 
+                  if (value.length < 6) {
 
-                  backgroundColor: Colors.purple, 
+                    return 'Password must be at least 6 characters';
+                  }
 
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12), 
+                  return null;
+                },
 
-                ), 
+              ),
 
-                child: const Text( 
+              const SizedBox(height: 16),
 
-                  'Sign Up', 
+              // Confirm Password Field
 
-                  style: TextStyle(fontSize: 18), 
+              TextFormField(
 
-                ), 
+                controller: _confirmPasswordController,
 
-              ), 
+                obscureText: true,
 
-            ], 
+                decoration: const InputDecoration(
 
-          ), 
+                  labelText: 'Confirm Password',
 
-        ), 
+                  prefixIcon: Icon(Icons.lock_outline),
 
-      ), 
+                  border: OutlineInputBorder(),
+
+                ),
+
+                validator: (value) {
+
+                  if (value == null || value.isEmpty) {
+
+                    return 'Please confirm your password';
+                  }
+
+                  if (value != _passwordController.text) {
+
+                    return 'Passwords do not match';
+                  }
+
+                  return null;
+                },
+
+              ),
+
+              const SizedBox(height: 24),
+
+ 
+
+              // Sign Up Button
+
+              ElevatedButton(
+
+                onPressed: () {
+
+                  if (_formKey.currentState!.validate()) {
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+
+                      const SnackBar(
+
+                        content: Text('Welcome! Account created successfully.'),
+
+                        backgroundColor: Colors.green,
+
+                      ),
+
+                    );
+                  }
+                },
+
+                style: ElevatedButton.styleFrom(
+
+                  backgroundColor: Colors.purple,
+
+                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+
+                ),
+
+                child: const Text(
+
+                  'Sign Up',
+
+                  style: TextStyle(fontSize: 18),
+
+                ),
+
+              ),
+
+            ],
+
+          ),
+
+        ),
+
+      ),
 
     ); 
 
-  } 
+  }
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 }
