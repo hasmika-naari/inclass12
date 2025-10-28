@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
 
 void main() {
   runApp(const MyApp());
@@ -183,10 +184,49 @@ class _SignupPageState extends State<SignupPage> {
   }
 }
 
-class WelcomePage extends StatelessWidget {
+class WelcomePage extends StatefulWidget {
   final String? name;
   final String? avatar;
   const WelcomePage({super.key, this.name, this.avatar});
+
+  @override
+  State<WelcomePage> createState() => _WelcomePageState();
+}
+
+class _WelcomePageState extends State<WelcomePage> with TickerProviderStateMixin {
+  late final AnimationController _introController;
+  late final Animation<double> _scaleAnim;
+  late final Animation<double> _fadeAnim;
+
+  late final AnimationController _confettiController;
+  bool _showConfetti = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _introController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+    _scaleAnim = CurvedAnimation(parent: _introController, curve: Curves.elasticOut);
+    _fadeAnim = CurvedAnimation(parent: _introController, curve: Curves.easeIn);
+    _introController.forward();
+
+    _confettiController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    );
+    _confettiController.forward().whenComplete(() {
+      setState(() => _showConfetti = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _introController.dispose();
+    _confettiController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -195,22 +235,106 @@ class WelcomePage extends StatelessWidget {
         title: const Text('Welcome'),
         backgroundColor: Colors.purple,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              avatar ?? '',
-              style: const TextStyle(fontSize: 64),
+      body: Stack(
+        children: [
+          // Confetti overlay
+          if (_showConfetti) Positioned.fill(child: ConfettiOverlay(controller: _confettiController)),
+
+          // Main content with fade+scale intro
+          Center(
+            child: FadeTransition(
+              opacity: _fadeAnim,
+              child: ScaleTransition(
+                scale: _scaleAnim,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      widget.avatar ?? '',
+                      style: const TextStyle(fontSize: 64),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      'Welcome, ${widget.name ?? ''}!',
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            const SizedBox(height: 24),
-            Text(
-              'Welcome, ${name ?? ''}!',
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class ConfettiOverlay extends StatefulWidget {
+  final Animation<double> controller;
+  const ConfettiOverlay({super.key, required this.controller});
+
+  @override
+  State<ConfettiOverlay> createState() => _ConfettiOverlayState();
+}
+
+class _ConfettiOverlayState extends State<ConfettiOverlay> {
+  final Random _rand = Random();
+  late final List<_Piece> _pieces;
+
+  @override
+  void initState() {
+    super.initState();
+    _pieces = List.generate(12, (i) {
+      final emojiOptions = ['🎉', '✨', '🎈', '🥳', '💫', '🌟'];
+      return _Piece(
+        emoji: emojiOptions[i % emojiOptions.length],
+        leftFactor: _rand.nextDouble(),
+        speed: 0.6 + _rand.nextDouble() * 1.2,
+        rotation: _rand.nextDouble() * pi * 2,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final height = constraints.maxHeight;
+      final width = constraints.maxWidth;
+      return AnimatedBuilder(
+        animation: widget.controller,
+        builder: (context, child) {
+          final t = widget.controller.value;
+          return Stack(
+            children: _pieces.map((p) {
+              final dy = (t * p.speed) * (height + 100) - 50; // move from slightly above to below
+              final left = (p.leftFactor * (width - 24)).clamp(0.0, width - 24.0);
+              final opacity = (1.0 - t * p.speed).clamp(0.0, 1.0);
+              return Positioned(
+                left: left,
+                top: dy,
+                child: Opacity(
+                  opacity: opacity,
+                  child: Transform.rotate(
+                    angle: p.rotation * t,
+                    child: Text(
+                      p.emoji,
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          );
+        },
+      );
+    });
+  }
+}
+
+class _Piece {
+  final String emoji;
+  final double leftFactor;
+  final double speed;
+  final double rotation;
+  _Piece({required this.emoji, required this.leftFactor, required this.speed, required this.rotation});
 }
