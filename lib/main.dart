@@ -255,13 +255,11 @@ class _SignupPageState extends State<SignupPage> {
 
                   if (_formKey.currentState!.validate()) {
 
-                    ScaffoldMessenger.of(context).showSnackBar(
+                    Navigator.of(context).push(
 
-                      const SnackBar(
+                      MaterialPageRoute(
 
-                        content: Text('Welcome! Account created successfully.'),
-
-                        backgroundColor: Colors.green,
+                        builder: (context) => WelcomePage(name: _nameController.text),
 
                       ),
 
@@ -306,5 +304,26 @@ class _SignupPageState extends State<SignupPage> {
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
+  }
+}
+
+class WelcomePage extends StatelessWidget {
+  final String name;
+  const WelcomePage({super.key, required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Welcome'),
+        backgroundColor: Colors.purple,
+      ),
+      body: Center(
+        child: Text(
+          'Welcome, $name!',
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
+      ),
+    );
   }
 }
